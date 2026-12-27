@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import PageHead from "@/components/PageHead";
 import ProfessionCard from "@/components/ProfessionCard";
+import StudyCard from "@/components/StudyCard";
 import { renderInline } from "@/components/RichText";
 import { listProfessions, listThemes, search, studyRefIndex } from "@/lib/repo";
 
@@ -77,8 +78,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               {results.professions.length > 0 && (
                 <div className="results-group">
                   <h2>Professions <span className="count">{results.professions.length}</span></h2>
-                  <div className="grid grid-2">
-                    {results.professions.map((p) => <ProfessionCard key={p.id} profession={p} />)}
+                  <div className="grid grid-2 grid--cards">
+                    {results.professions.map((p) => <ProfessionCard key={p.id} profession={p} compact />)}
                   </div>
                 </div>
               )}
@@ -116,16 +117,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               {results.studies.length > 0 && (
                 <div className="results-group">
                   <h2>Recherches &amp; projets <span className="count">{results.studies.length}</span></h2>
-                  <div className="stack">
-                    {results.studies.map((s) => (
-                      <Link key={s.id} href={`/recherches/${s.slug}`} className="card study-card">
-                        {s.ref_num !== null && <span className="study-num">{s.ref_num}</span>}
-                        <div>
-                          <h3>{s.name}</h3>
-                          <p>{s.full_title}</p>
-                        </div>
-                      </Link>
-                    ))}
+                  <div className="grid grid-2 grid--cards">
+                    {results.studies.map((s) => <StudyCard key={s.id} study={s} compact />)}
                   </div>
                 </div>
               )}

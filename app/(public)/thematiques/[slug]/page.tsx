@@ -5,6 +5,7 @@ import ContentBlock from "@/components/ContentBlock";
 import FicheNav from "@/components/FicheNav";
 import PageHead from "@/components/PageHead";
 import RefBadges from "@/components/RefBadges";
+import { findImage } from "@/lib/images";
 import { getTheme, contentsForTheme, refsMapForContents, studiesForTheme, studyRefIndex } from "@/lib/repo";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,7 @@ export default async function ThemePage({ params }: { params: Promise<{ slug: st
         crumbs={[{ href: "/thematiques", label: "Thématiques" }, { label: theme.name }]}
         title={theme.name}
         lead={theme.description}
+        image={findImage("thematiques", theme.slug)}
       >
         <div className="page-meta">
           <span className="tag tag--white">{nbProfessions} profession{nbProfessions > 1 ? "s" : ""} documentée{nbProfessions > 1 ? "s" : ""}</span>

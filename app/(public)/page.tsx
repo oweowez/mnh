@@ -1,9 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import Arcs from "@/components/Arcs";
+import Carousel from "@/components/Carousel";
 import Chain from "@/components/Chain";
+import CountUp from "@/components/CountUp";
 import Icon from "@/components/Icon";
 import ProfessionCard from "@/components/ProfessionCard";
 import RichText, { normalizeText } from "@/components/RichText";
+import RoundPhoto from "@/components/RoundPhoto";
+import ThemeCard from "@/components/ThemeCard";
+import { findImage } from "@/lib/images";
 import { listProfessions, listStudies, listThemes, getPage, publishedCounts, studyRefIndex } from "@/lib/repo";
 
 export const dynamic = "force-dynamic";
@@ -22,15 +28,38 @@ export default async function HomePage() {
   const [professions, themes, studies, intro, counts, refIndex] = await Promise.all([
     listProfessions(), listThemes(), listStudies(), getPage("accueil"), publishedCounts(), studyRefIndex(),
   ]);
+  // Photos facultatives : public/images/pages/accueil.jpg et demarche.jpg (voir docs/prompts-images.md).
+  const heroImage = findImage("pages", "accueil");
+  const demarcheImage = findImage("pages", "demarche");
+  const features = (
+    <>
+      <Link href="/comprendre" className="feature feature--yellow">
+        <h3>Comprendre les grands enjeux</h3>
+        <p>Enjeu humain, organisationnel et pour le système de soins : la lecture transversale des travaux soutenus.</p>
+        <span className="card-foot"><span className="go"><Icon name="arrow" /></span>Lire la synthèse</span>
+      </Link>
+      <Link href="/recherches" className="feature feature--blue">
+        <h3>Découvrir les recherches</h3>
+        <p>{studies.length} travaux soutenus ou valorisés par la Fondation MNH : cohortes, études qualitatives, revues de littérature…</p>
+        <span className="card-foot"><span className="go"><Icon name="arrow" /></span>Parcourir la bibliothèque</span>
+      </Link>
+    </>
+  );
   return (
     <>
-      <section className="hero">
-        <Arcs />
+      <section className={`hero${heroImage ? " hero--photo" : ""}`}>
+        {heroImage ? (
+          <div className="hero-photo"><Image src={heroImage} alt="" fill priority sizes="100vw" /></div>
+        ) : (
+          <Arcs />
+        )}
         <div className="container">
           <div className="hero-body">
             <p className="kicker">Santé des professionnels de santé</p>
+            {/* Deux blocs décalés, comme les titres de fondation-mnh.fr. */}
             <h1>
-              De la recherche aux <em>réalités</em> de chaque métier
+              <span>De la recherche</span>{" "}
+              <span>aux réalités de chaque métier</span>
             </h1>
             <p className="hero-lead">{HERO_LEAD}</p>
             <form className="search" action="/recherche" method="get" role="search">
@@ -52,10 +81,10 @@ export default async function HomePage() {
             )}
           </div>
           <dl className="hero-stats">
-            <div><dt>groupes professionnels</dt><dd>{professions.length}</dd></div>
-            <div><dt>thématiques</dt><dd>{themes.length}</dd></div>
-            <div><dt>fiches de synthèse</dt><dd>{counts.total}</dd></div>
-            <div><dt>travaux de recherche</dt><dd>{studies.length}</dd></div>
+            <div><dt>groupes professionnels</dt><dd><CountUp value={professions.length} delay={700} /></dd></div>
+            <div><dt>thématiques</dt><dd><CountUp value={themes.length} delay={700} /></dd></div>
+            <div><dt>fiches de synthèse</dt><dd><CountUp value={counts.total} delay={700} /></dd></div>
+            <div><dt>travaux de recherche</dt><dd><CountUp value={studies.length} delay={700} /></dd></div>
           </dl>
         </div>
       </section>
@@ -73,9 +102,9 @@ export default async function HomePage() {
             </div>
             <Link href="/professions" className="link-arrow">Toutes les professions<Icon name="arrow" /></Link>
           </div>
-          <div className="grid grid-4">
+          <div className="grid grid-4 grid--cards">
             {professions.map((p) => (
-              <ProfessionCard key={p.id} profession={p} count={counts.byProfession[p.id]} />
+              <ProfessionCard key={p.id} profession={p} count={counts.byProfession[p.id]} compact />
             ))}
           </div>
         </div>
@@ -93,13 +122,11 @@ export default async function HomePage() {
             </div>
             <Link href="/thematiques" className="link-arrow">Toutes les thématiques<Icon name="arrow" /></Link>
           </div>
-          <ul className="chips">
+          <Carousel label="Thématiques">
             {themes.map((t) => (
-              <li key={t.id}>
-                <Link href={`/thematiques/${t.slug}`} className="chip">{t.name}</Link>
-              </li>
+              <ThemeCard key={t.id} theme={t} count={counts.byTheme[t.id] ?? 0} compact />
             ))}
-          </ul>
+          </Carousel>
         </div>
       </section>
 
@@ -124,19 +151,14 @@ export default async function HomePage() {
             <h2 className="section-title">Rendre la recherche lisible et utile</h2>
             {intro && <RichText text={withoutHeroLead(intro.body)} refs={refIndex} className="prose--lg duo-text" />}
           </div>
-          <div className="grid">
-            <Link href="/comprendre" className="feature feature--yellow">
-              <h3>Comprendre les grands enjeux</h3>
-              <p>Enjeu humain, organisationnel et pour le système de soins : la lecture transversale des travaux soutenus.</p>
-              <span className="card-foot"><span className="go"><Icon name="arrow" /></span>Lire la synthèse</span>
-            </Link>
-            <Link href="/recherches" className="feature feature--blue">
-              <h3>Découvrir les recherches</h3>
-              <p>{studies.length} travaux soutenus ou valorisés par la Fondation MNH : cohortes, études qualitatives, revues de littérature…</p>
-              <span className="card-foot"><span className="go"><Icon name="arrow" /></span>Parcourir la bibliothèque</span>
-            </Link>
-          </div>
+          {/* Avec la photo : elle prend la colonne de droite, les deux entrées passent dessous. */}
+          {demarcheImage ? <RoundPhoto src={demarcheImage} /> : <div className="grid">{features}</div>}
         </div>
+        {demarcheImage && (
+          <div className="container">
+            <div className="grid grid-2 duo-features">{features}</div>
+          </div>
+        )}
       </section>
     </>
   );

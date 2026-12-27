@@ -19,8 +19,9 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // suppressHydrationWarning : SiteHeader pose data-fx sur <html> avant l'hydratation.
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

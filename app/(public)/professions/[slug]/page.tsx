@@ -5,6 +5,7 @@ import ContentBlock from "@/components/ContentBlock";
 import FicheNav from "@/components/FicheNav";
 import PageHead from "@/components/PageHead";
 import RefBadges from "@/components/RefBadges";
+import { findImage } from "@/lib/images";
 import { getProfession, contentsForProfession, refsMapForContents, studiesForProfession, studyRefIndex } from "@/lib/repo";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +32,7 @@ export default async function ProfessionPage({ params }: { params: Promise<{ slu
         crumbs={[{ href: "/professions", label: "Professions" }, { label: profession.name }]}
         title={profession.name}
         lead={profession.short_desc}
+        image={findImage("professions", profession.slug)}
       >
         <div className="page-meta">
           <span className="tag tag--white">{contents.length} thématique{contents.length > 1 ? "s" : ""} documentée{contents.length > 1 ? "s" : ""}</span>

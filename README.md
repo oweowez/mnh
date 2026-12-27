@@ -37,6 +37,36 @@ Charte Fondation MNH (`app/globals.css`) : marine `#083264`, nuit `#091a41`, tur
 jaune `#fec700` et leurs pastels. Titres en ITC Avant Garde (`public/fonts`), texte courant en Inter
 (`next/font`). Motifs repris du logo : arcs décoratifs (`components/Arcs.tsx`) et barre jaune sous les titres.
 
+Signatures reprises de fondation-mnh.fr : titres en blocs décalés (hero) ou en bloc marine (pages intérieures),
+grands cercles clairs en fond des sections turquoise, et surtout l'en-tête, calqué sur le leur
+(`components/SiteHeader.tsx`, `components/SiteNav.tsx`) : bandeau marine, grand logo blanc, rangée de liens
+secondaires (site de la Fondation, recherche), rubriques dans une pilule blanche à cheval sur le bas du bandeau,
+cœur jaune sous la rubrique active. Quand la page défile, le bandeau se resserre (rangée du haut repliée,
+loupe dans la pilule) sans décaler le contenu.
+
+**Direction papier.** Le site public se lit comme un collage de papiers découpés, en écho aux images
+des travaux de recherche : fond papier légèrement teinté et grain, ombres courtes de feuilles posées, angles
+nets, photos présentées comme des tirages bordés de blanc, arcs en relief, tranches jaune et turquoise sous
+le hero et les en-têtes de page, fiches et résumés en feuilles (une seconde feuille glissée dessous, coin
+corné sur le résumé d'un travail). Tout tient dans la section « Direction papier » de `app/globals.css`,
+limitée au site public ; la retirer ramène l'ancien rendu sans rien casser.
+
+**Cartes et photos.** Les cartes professions, thématiques et travaux de recherche (`components/PhotoCard.tsx`) suivent le modèle
+de fondation-mnh.fr : une photo chevauchée par un bloc de couleur, bouton rond jaune. Les photos sont de simples
+fichiers déposés dans `public/images/` (`professions/<slug>.jpg`, `thematiques/<slug>.jpg`, `recherches/<slug>.jpg`, `pages/<nom>.jpg`),
+retrouvés par `lib/images.ts`. Aucune n'est obligatoire : un motif de la charte remplace une photo absente.
+La page « Comprendre les enjeux » illustre chaque bloc (`components/Illus.tsx`) : `pages/<nom>.jpg` s'il existe,
+sinon l'illustration d'un travail de recherche proche du sujet. La liste des 49 emplacements et un prompt de génération par image sont dans `docs/prompts-images.md`.
+
+**Animations** (section « Animations » en fin de `app/globals.css`) :
+- à l'affichage : titres qui se dévoilent, arcs qui se tracent puis tournent lentement, chiffres du hero
+  qui se comptent (`components/CountUp.tsx`) ;
+- au défilement : les blocs apparaissent en cascade (`components/ScrollFx.tsx`, monté par `SiteHeader`).
+  La liste des blocs concernés existe en double, dans `ScrollFx.tsx` et dans `globals.css` : les garder identiques ;
+- au survol : cartes, pastilles, arcs des grandes cartes ; dépliage animé des fiches ; barre de progression de lecture.
+
+Tout est désactivé avec le réglage système « réduire les animations », et le contenu reste visible sans JavaScript.
+
 > Ne pas lancer `next build` dans ce dossier pendant que `npm run dev` tourne : les deux écrivent
 > dans `.next` et le serveur de dev se met à renvoyer des erreurs 500 (il faut alors le relancer
 > après `rm -rf .next`).

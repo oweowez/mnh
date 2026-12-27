@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
 import PageHead from "@/components/PageHead";
 import RichText from "@/components/RichText";
+import { findImage } from "@/lib/images";
 import { getStudy, professionsForStudy, themesForStudy } from "@/lib/repo";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +29,7 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
         crumbs={[{ href: "/recherches", label: "Recherches & projets" }, { label: study.name }]}
         title={study.name}
         lead={study.full_title}
+        image={findImage("recherches", study.slug)}
       >
         <div className="page-meta">
           {study.ref_num !== null && <span className="tag tag--white">Référence [{study.ref_num}]</span>}

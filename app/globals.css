@@ -3,7 +3,9 @@
    Marine #083264 · Nuit #091a41 · Turquoise #79c7c7 · Jaune #fec700
    Pastels #e2f0ef / #fff3c8 / #edf3f9
    Titres : ITC Avant Garde Gothic Std · Texte : Inter
-   Signatures : arcs du logo, barre jaune sous les titres
+   Signatures : arcs du logo, barre jaune sous les titres,
+   en-tête marine à pilule blanche, titres en blocs décalés
+   Animations : voir la section « Animations » en fin de fichier
    ============================================================ */
 
 @font-face {
@@ -60,7 +62,9 @@
   --font: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   /* Gabarit */
   --container: 1180px;
-  --header-h: 72px;
+  --header-h: 90px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-pop: cubic-bezier(.3, 1.5, .5, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -100,45 +104,115 @@ button, input, select, textarea { font-family: inherit; }
 .skip-link:focus { top: 12px; text-decoration: none; }
 .icon { width: 1.15em; height: 1.15em; flex-shrink: 0; display: inline-block; vertical-align: -.2em; }
 
-/* ---------- En-tête ---------- */
+/* ---------- En-tête (modèle fondation-mnh.fr) ----------
+   Bandeau marine, grand logo blanc, rangée de liens secondaires, puis les rubriques dans une
+   pilule blanche à cheval sur le bas du bandeau. Dès que la page défile (`html[data-scrolled]`,
+   posé par ScrollFx), le bandeau se resserre : la rangée du haut se replie, le logo rétrécit.
+   <header> garde une hauteur fixe : c'est .header-band qui change de taille, donc le contenu de la
+   page ne saute pas. Sa boîte englobe la pilule en entier (bandeau + débord, compensé par une marge
+   négative) et ne découpe rien : selon le navigateur, un `overflow-x: clip` ici rognait aussi le bas
+   de la pilule et le menu mobile. Ne pas en remettre. */
 .site-header {
+  --band-full: 100px;  /* hauteur du bandeau en haut de page */
+  --band-h: 100px;     /* hauteur courante */
+  --pill-h: 64px;
+  --overhang: 32px;    /* débord de la pilule sous le bandeau, en haut de page */
+  --logo-w: 236px;
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, .94);
-  -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--bord);
+  height: calc(var(--band-full) + var(--overhang)); margin-bottom: calc(-1 * var(--overhang));
+  pointer-events: none;
 }
-.site-header .inner { display: flex; align-items: center; gap: 28px; height: var(--header-h); }
-.brand { display: flex; align-items: center; flex-shrink: 0; }
-.brand img { display: block; height: 42px; width: auto; }
-.site-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
-.site-nav a {
-  position: relative; color: var(--marine); font-size: 15px; font-weight: 500;
-  padding: 9px 13px; border-radius: 999px; white-space: nowrap; transition: background .15s ease;
+html[data-scrolled] .site-header { --band-h: 62px; --pill-h: 56px; --logo-w: 168px; }
+.header-band {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--band-h); background: var(--marine);
+  pointer-events: auto; transition: height .4s var(--ease-out), box-shadow .3s ease;
+  container-type: inline-size; /* donne l'unité cqw : la largeur du bandeau, sans la barre de défilement */
 }
-.site-nav a:hover { text-decoration: none; background: var(--bleu-pale); }
-.site-nav a[aria-current="page"] { font-weight: 600; }
-.site-nav a[aria-current="page"]::after {
-  content: ""; position: absolute; left: 13px; right: 13px; bottom: 2px; height: 3px;
-  border-radius: 2px; background: var(--jaune);
+html[data-scrolled] .header-band { box-shadow: 0 14px 30px -18px rgba(9, 26, 65, .7); }
+.site-header .inner { display: flex; justify-content: space-between; gap: 24px; height: 100%; padding-top: 8px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; flex-shrink: 0; align-self: center; }
+.brand img { display: block; width: var(--logo-w); height: auto; transform-origin: 20% 50%; transition: width .4s var(--ease-out), transform .4s var(--ease-pop); }
+.brand:hover img { transform: scale(1.03); }
+.header-zone { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; }
+
+/* Rangée du haut : lien vers le site de la Fondation et recherche */
+.header-top {
+  display: flex; align-items: center; justify-content: flex-end; gap: 18px; flex-shrink: 0;
+  height: calc(var(--band-h) - var(--pill-h) / 2 - 8px);
+  transition: height .4s var(--ease-out), opacity .25s ease, visibility 0s;
 }
+html[data-scrolled] .header-top { opacity: 0; visibility: hidden; transition: height .4s var(--ease-out), opacity .2s ease, visibility 0s .2s; }
+.header-link { display: inline-flex; align-items: center; gap: 7px; color: #fff; font-size: 14.5px; font-weight: 500; white-space: nowrap; transition: color .2s ease; }
+.header-link .icon { width: 15px; height: 15px; vertical-align: 0; }
+.header-link:hover { color: var(--jaune); text-decoration: none; }
+.header-sep { width: 2px; height: 22px; border-radius: 1px; background: rgba(255, 255, 255, .8); }
 .nav-search {
-  display: flex; align-items: center; gap: 8px; margin-left: 12px;
-  background: var(--gris-pale); border: 1px solid transparent; border-radius: 999px;
-  padding: 0 14px; height: 40px; color: var(--gris); transition: border-color .15s ease, background .15s ease;
+  display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); color: #fff;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
 }
-.nav-search:focus-within { background: var(--blanc); border-color: var(--marine); }
+.nav-search:focus-within { background: var(--blanc); border-color: var(--blanc); color: var(--gris); }
 .nav-search input {
-  border: 0; background: transparent; outline: 0; width: 150px; font-size: 14.5px; color: var(--marine);
-  transition: width .2s ease;
+  border: 0; background: transparent; outline: 0; width: 140px; font-size: 14.5px; color: #fff;
+  transition: width .3s var(--ease-out);
 }
-.nav-search input:focus { width: 200px; }
-.nav-search input::placeholder { color: var(--gris); }
+.nav-search input:focus { width: 210px; color: var(--marine); }
+.nav-search input::placeholder { color: #c4d4e8; }
+.nav-search input:focus::placeholder { color: var(--gris); }
+
+/* Pilule des rubriques : arrondie à gauche, prolongée jusqu'au bord droit de la fenêtre.
+   Le fond est une seule forme (::before) qui part du bord gauche des rubriques et s'arrête pile au
+   bord droit du bandeau : marge du conteneur + gouttière de 24px, mesurées sur le bandeau (cqw),
+   donc sans la barre de défilement. Le premier `right` sert aux navigateurs sans unité cqw. */
+.site-nav {
+  position: relative; isolation: isolate; display: flex; align-items: center; flex-shrink: 0;
+  height: var(--pill-h); padding: 0 4px 0 22px; transition: height .4s var(--ease-out);
+}
+.site-nav::before {
+  content: ""; position: absolute; z-index: -1; left: 0; top: 0; bottom: 0;
+  right: calc(-1 * (max(0px, (100vw - var(--container)) / 2) + 24px));
+  right: calc(-1 * (max(0px, (100cqw - var(--container)) / 2) + 24px));
+  background: var(--blanc); border-radius: 999px 0 0 999px; box-shadow: 0 8px 18px rgba(9, 26, 65, .16);
+}
+.site-nav a {
+  position: relative; color: var(--marine); font-size: 15.5px; font-weight: 500;
+  padding: 7px 15px; white-space: nowrap; transition: color .2s ease-out;
+}
+html[data-scrolled] .site-nav a { padding-top: 5px; padding-bottom: 5px; }
+/* Cœur jaune qui descend sous la rubrique survolée ou active. */
+.site-nav a::after {
+  content: ""; position: absolute; left: 50%; top: calc(100% - 4px); width: 16px; height: 14px; margin-left: -8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fec700' d='M12 21C5 15.5 2 12 2 8.2 2 5.3 4.2 3 7 3c1.9 0 3.7 1 5 2.8C13.3 4 15.1 3 17 3c2.8 0 5 2.3 5 5.2 0 3.8-3 7.3-10 12.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0; transform: translateY(-9px) scale(0); transition: transform .3s var(--ease-pop), opacity .2s ease;
+}
+.site-nav a:hover { text-decoration: none; color: var(--turquoise-fonce); }
+.site-nav a:hover::after, .site-nav a[aria-current="page"]::after { opacity: 1; transform: none; }
+.site-nav a[aria-current="page"] { color: var(--turquoise-fonce); }
+/* Loupe dans la pilule : n'existe qu'en-tête compact, quand la rangée du haut est repliée. */
+.site-nav a.nav-search-link {
+  display: none; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; margin-left: 6px;
+  border-radius: 50%; background: var(--bleu-pale); transition: background .2s ease, color .2s ease;
+}
+.site-nav a.nav-search-link::after { display: none; }
+.site-nav a.nav-search-link .icon { width: 18px; height: 18px; vertical-align: 0; }
+.site-nav a.nav-search-link:hover { background: var(--jaune); color: var(--nuit); }
+html[data-scrolled] .site-nav a.nav-search-link { display: inline-flex; animation: pop .4s var(--ease-pop) backwards; }
+
+.site-header .skip-link { pointer-events: auto; }
 .nav-toggle {
-  display: none; margin-left: auto; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--bord); background: var(--blanc); color: var(--marine); cursor: pointer;
-  align-items: center; justify-content: center;
+  display: none; align-self: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .32); background: transparent; color: #fff; cursor: pointer;
+  align-items: center; justify-content: center; transition: background .2s ease, border-color .2s ease;
 }
+.nav-toggle:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .6); }
 .nav-toggle .icon { width: 22px; height: 22px; }
+/* Barre de progression de lecture, en haut du bandeau (navigateurs compatibles uniquement). */
+@supports (animation-timeline: scroll()) {
+  .header-band::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--jaune);
+    transform-origin: 0 50%; animation: progress linear both; animation-timeline: scroll(root);
+  }
+}
 
 /* ---------- Pied de page ---------- */
 .site-footer { background: var(--nuit); color: #b9c6da; padding: 60px 0 28px; font-size: 14.5px; }
@@ -162,20 +236,40 @@ button, input, select, textarea { font-family: inherit; }
 
 /* ---------- Arcs décoratifs (motif du logo) ---------- */
 .arcs { position: absolute; pointer-events: none; }
+.arcs svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* Deux calques qui tournent très lentement en sens inverse ; chaque arc se trace à l'affichage. */
+.arcs-a { animation: spin 150s linear infinite; will-change: transform; }
+.arcs-b { animation: spin 110s linear infinite reverse; will-change: transform; }
+.arc { animation: arc-draw 1.5s var(--ease-out) calc(.25s + var(--i, 0) * .12s) backwards; }
 
 /* ---------- Hero ---------- */
 .hero { background: var(--marine); color: #fff; position: relative; overflow: hidden; }
 .hero .container { position: relative; z-index: 1; padding-top: 84px; padding-bottom: 72px; }
 .hero .arcs { right: -150px; top: -110px; width: 720px; height: 720px; }
-.hero-body { max-width: 700px; }
+.hero-body { max-width: 780px; }
+/* Photo plein cadre (public/images/pages/accueil.*), voilée de marine côté texte. */
+.hero-photo { position: absolute; inset: 0; }
+.hero-photo img { object-fit: cover; object-position: 75% 30%; animation: hero-zoom 2.8s var(--ease-out) backwards; }
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(0deg, rgba(8, 50, 100, .92) 0%, rgba(8, 50, 100, 0) 40%),
+    linear-gradient(90deg, var(--marine) 0%, rgba(8, 50, 100, .95) 36%, rgba(8, 50, 100, .58) 62%, rgba(8, 50, 100, .1) 100%);
+}
 .kicker {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--font-titre); font-weight: 700; font-size: 12.5px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--turquoise); margin-bottom: 22px;
 }
 .kicker::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--jaune); }
-.hero h1 { color: #fff; font-size: clamp(34px, 5.2vw, 58px); line-height: 1.08; margin: 0 0 22px; letter-spacing: -.02em; }
-.hero h1 em { font-style: normal; color: var(--jaune); }
+/* Titre en deux blocs décalés (signature fondation-mnh.fr). */
+.hero h1 {
+  display: grid; justify-items: start; gap: 8px; margin: 0 0 30px;
+  font-size: clamp(25px, 3.5vw, 41px); line-height: 1.22; letter-spacing: -.015em; text-wrap: wrap;
+}
+.hero h1 span { display: block; max-width: 100%; padding: .24em .5em .1em; }
+.hero h1 span:nth-child(1) { background: var(--blanc); color: var(--marine); }
+.hero h1 span:nth-child(2) { background: var(--turquoise); color: var(--nuit); margin-left: clamp(14px, 3.6vw, 48px); }
 .hero-lead { font-size: clamp(17px, 1.6vw, 19.5px); line-height: 1.6; color: #d3e0f0; margin: 0 0 34px; max-width: 600px; }
 .hero-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; color: #a9bdd8; }
 .hero-quick a {
@@ -190,6 +284,7 @@ button, input, select, textarea { font-family: inherit; }
 .hero-stats div { display: flex; align-items: baseline; gap: 10px; }
 .hero-stats dt { order: 2; font-size: 14.5px; color: #c4d4e8; }
 .hero-stats dd { order: 1; margin: 0; font-family: var(--font-titre); font-weight: 700; font-size: 34px; line-height: 1; color: var(--jaune); }
+.count-up { display: inline-block; font-variant-numeric: tabular-nums; }
 
 /* ---------- Recherche ---------- */
 .search {
@@ -212,7 +307,13 @@ button, input, select, textarea { font-family: inherit; }
 .section { padding: 76px 0; }
 .section--flush { padding-top: 0; }
 .section--alt { background: var(--fond); }
-.section--teal { background: var(--turquoise-pale); }
+.section--teal { background: var(--turquoise-pale); position: relative; overflow: hidden; isolation: isolate; }
+.section--teal::before, .section--teal::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+  border: 64px solid rgba(255, 255, 255, .5); animation: drift 16s ease-in-out infinite alternate;
+}
+.section--teal::before { width: 600px; height: 600px; left: -270px; top: -330px; }
+.section--teal::after { width: 520px; height: 520px; right: -230px; bottom: -300px; animation-duration: 21s; animation-direction: alternate-reverse; }
 .section--yellow { background: var(--jaune-pale); }
 .section--blue { background: var(--bleu-pale); }
 .section-head { margin-bottom: 36px; max-width: 720px; }
@@ -245,7 +346,13 @@ button, input, select, textarea { font-family: inherit; }
   padding: 24px; color: inherit;
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
-a.card:hover { text-decoration: none; border-color: var(--marine); box-shadow: var(--ombre); transform: translateY(-2px); }
+a.card:hover { text-decoration: none; border-color: var(--marine); box-shadow: var(--ombre); transform: translateY(-4px); }
+/* Trait jaune qui se dessine au survol, écho de la barre sous les titres. */
+a.card::after {
+  content: ""; position: absolute; left: 24px; right: 24px; bottom: -1px; height: 3px; border-radius: 3px;
+  background: var(--jaune); transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s var(--ease-out);
+}
+a.card:hover::after { transform: scaleX(1); }
 .card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
 .card p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--texte); }
 .card-foot {
@@ -260,6 +367,156 @@ a.card:hover { text-decoration: none; border-color: var(--marine); box-shadow: v
 .go .icon { width: 16px; height: 16px; vertical-align: 0; }
 a:hover > .card-foot .go, a:hover > .go, a.card:hover .go, a.feature:hover .go { background: var(--jaune); transform: translateX(3px); }
 
+/* ---------- Cartes photo (modèle fondation-mnh.fr) ----------
+   Une photo, chevauchée en bas à droite par un bloc de couleur ; bouton rond jaune.
+   Sans photo (.is-empty) : aplat de couleur et cercles de la charte, en attendant le fichier. */
+.grid--cards { gap: 46px 26px; }
+.pcard { --shift: 26px; position: relative; display: flex; flex-direction: column; min-width: 0; color: inherit; }
+.pcard:hover { text-decoration: none; }
+.pcard-media { position: relative; margin-right: var(--shift); aspect-ratio: 33 / 35; }
+.pcard-img { position: absolute; inset: 0; overflow: hidden; background: var(--bleu-pale); }
+.pcard-img img { object-fit: cover; transition: transform .9s var(--ease-out); }
+.pcard:hover .pcard-img img { transform: scale(1.06); }
+.pcard-label {
+  position: absolute; left: -10px; top: 0; z-index: 1; padding: 9px 13px 6px; background: var(--jaune); color: var(--marine);
+  font-family: var(--font-titre); font-weight: 700; font-size: 11.5px; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase;
+}
+.pcard-label::after { content: ""; position: absolute; left: 0; top: 100%; border-left: 10px solid transparent; border-top: 8px solid var(--marine); }
+.pcard-box {
+  position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column;
+  margin: -40% 0 0 var(--shift); padding: 28px 28px 24px; background: var(--jaune-pale);
+  box-shadow: 0 1px 26px rgba(0, 0, 0, .06); transition: transform .4s var(--ease-out), box-shadow .4s ease;
+}
+.pcard:hover .pcard-box { transform: translateY(-6px); box-shadow: 0 20px 36px -18px rgba(9, 26, 65, .38); }
+/* Mention au-dessus du titre : numéro de référence d'un travail de recherche */
+.pcard-kicker {
+  margin-bottom: 9px; font-family: var(--font-titre); font-weight: 700; font-size: 11.5px; line-height: 1.2;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--turquoise-fonce);
+}
+.pcard-box h3 { margin: 0; font-size: 19px; line-height: 1.25; }
+.pcard-box h3::after {
+  content: ""; display: block; width: 48px; height: 4px; border-radius: 2px; background: var(--jaune); margin-top: 16px;
+  transition: width .4s var(--ease-out);
+}
+.pcard:hover h3::after { width: 78px; }
+.pcard-box p {
+  margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--texte);
+  display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pcard-foot {
+  margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 15px; color: var(--texte);
+}
+.pcard-go {
+  flex-shrink: 0; width: 54px; height: 54px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--jaune); color: var(--marine); transition: background .25s ease, transform .4s var(--ease-pop);
+}
+.pcard-go .icon { width: 28px; height: 28px; vertical-align: 0; stroke-width: 1.7; }
+.pcard:hover .pcard-go { background: var(--turquoise); transform: scale(1.08); }
+.pcard--marine .pcard-box { background: var(--marine); }
+.pcard--marine h3 { color: #fff; }
+.pcard--marine p { color: #d3e0f0; }
+.pcard--marine .pcard-foot { color: #c4d4e8; }
+/* Illustrations au motif centré (travaux de recherche) : on montre le bas de l'image pour remonter
+   le motif, et le bloc de texte descend un peu pour le laisser voir. */
+.pcard--centered .pcard-img img { object-position: 50% 80%; }
+.pcard--centered .pcard-box { margin-top: -29%; }
+/* Grilles serrées (accueil, carrousel) */
+.grid-4 .pcard, .carousel .pcard { --shift: 22px; }
+.grid-4 .pcard-box, .carousel .pcard-box { padding: 24px 22px 20px; }
+.grid-4 .pcard-box h3, .carousel .pcard-box h3 { font-size: 17.5px; }
+.grid-4 .pcard-go, .carousel .pcard-go { width: 48px; height: 48px; }
+.grid-4 .pcard-go .icon, .carousel .pcard-go .icon { width: 25px; height: 25px; }
+/* Motif de remplacement tant que la photo n'est pas déposée */
+.pcard-media.is-empty .pcard-img { background: var(--turquoise); }
+.pcard-media.is-empty .pcard-img::before, .pcard-media.is-empty .pcard-img::after {
+  content: ""; position: absolute; aspect-ratio: 1; border-radius: 50%; border: 30px solid rgba(255, 255, 255, .3);
+}
+/* Grand numéro dans le motif (cartes des travaux de recherche sans photo) */
+.pcard-mark {
+  position: absolute; right: 20px; top: 14px; z-index: 1; font-family: var(--font-titre); font-weight: 700;
+  font-size: clamp(64px, 7vw, 96px); line-height: 1; letter-spacing: -.02em; color: rgba(255, 255, 255, .6);
+}
+.pcard-media.is-empty .pcard-img::before { width: 125%; left: -66%; top: -42%; }
+.pcard-media.is-empty .pcard-img::after { width: 95%; right: -52%; top: 14%; }
+.pcard--yellow:nth-child(3n+2) .is-empty .pcard-img { background: var(--marine); }
+.pcard--yellow:nth-child(3n+2) .is-empty .pcard-img::before, .pcard--yellow:nth-child(3n+2) .is-empty .pcard-img::after { border-color: rgba(255, 255, 255, .13); }
+.pcard--yellow:nth-child(3n) .is-empty .pcard-img, .pcard--marine:nth-child(3n+2) .is-empty .pcard-img { background: var(--jaune); }
+.pcard--yellow:nth-child(3n) .is-empty .pcard-img::before, .pcard--yellow:nth-child(3n) .is-empty .pcard-img::after,
+.pcard--marine:nth-child(3n+2) .is-empty .pcard-img::before, .pcard--marine:nth-child(3n+2) .is-empty .pcard-img::after { border-color: rgba(255, 255, 255, .45); }
+.pcard--marine:nth-child(3n) .is-empty .pcard-img { background: #c9dcf0; }
+.pcard--marine:nth-child(3n) .is-empty .pcard-img::before, .pcard--marine:nth-child(3n) .is-empty .pcard-img::after { border-color: rgba(255, 255, 255, .55); }
+
+/* ---------- Carrousel (rangée de cartes à faire défiler) ---------- */
+.carousel-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 26px) / 4); gap: 26px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 10px 4px 40px 12px; margin: -10px -4px 0 -12px; scroll-padding-left: 12px;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track > * { scroll-snap-align: start; }
+.carousel-nav { display: flex; justify-content: center; gap: 14px; }
+.carousel-nav button {
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--bord-fort); background: var(--blanc); color: var(--marine);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  transition: background .2s ease, border-color .2s ease, transform .3s var(--ease-pop), opacity .2s ease;
+}
+.carousel-nav button .icon { width: 20px; height: 20px; vertical-align: 0; }
+.carousel-nav button:hover:not(:disabled) { background: var(--jaune); border-color: var(--jaune); transform: scale(1.08); }
+.carousel-nav button:disabled { opacity: .35; cursor: default; }
+
+/* ---------- Photo ronde entourée d'arcs (bloc « En bref » de fondation-mnh.fr) ---------- */
+.round-photo { position: relative; aspect-ratio: 1; }
+.round-photo-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: transform .7s var(--ease-out); }
+.round-photo:hover .round-photo-ring { transform: rotate(30deg); }
+.round-photo-img { position: absolute; inset: 8%; border-radius: 50%; overflow: hidden; background: var(--bleu-pale); }
+.round-photo-img img { object-fit: cover; transition: transform .9s var(--ease-out); }
+.round-photo:hover .round-photo-img img { transform: scale(1.04); }
+.duo > .round-photo { width: min(100%, 440px); justify-self: center; align-self: center; }
+.duo-features { margin-top: 56px; }
+
+/* ---------- Illustrations (tirages papier) et page « Comprendre les enjeux » ---------- */
+.illus { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--turquoise); }
+.illus img { object-fit: cover; }
+.illus--tall { aspect-ratio: 4 / 5; }
+.illus.is-empty::before, .illus.is-empty::after {
+  content: ""; position: absolute; aspect-ratio: 1; border-radius: 50%; border: clamp(10px, 8cqw, 30px) solid rgba(255, 255, 255, .3);
+}
+.illus.is-empty { container-type: inline-size; }
+.illus.is-empty::before { width: 125%; left: -66%; top: -42%; }
+.illus.is-empty::after { width: 95%; right: -52%; top: 14%; }
+.illus-mark {
+  position: absolute; right: 12%; top: 8%; z-index: 1; font-family: var(--font-titre); font-weight: 700;
+  font-size: 28cqw; line-height: 1; color: rgba(255, 255, 255, .65);
+}
+/* Introduction : texte à gauche, illustration à droite */
+.duo--illus { align-items: center; }
+.duo--illus > .illus { width: min(100%, 330px); justify-self: center; }
+/* Les trois enjeux : une rangée chacun, illustration et texte en alternance */
+.enjeux { display: grid; gap: 76px; margin-top: 52px; }
+.enjeu { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 72px; align-items: center; }
+.enjeu:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 330px); }
+.enjeu:nth-child(even) > .illus { order: 2; }
+.enjeu:nth-child(even) > .illus.is-empty { background: var(--marine); }
+.enjeu:nth-child(3n) > .illus.is-empty { background: var(--jaune); }
+.enjeu-body { max-width: 620px; }
+.enjeu-num {
+  display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; padding-top: 2px;
+  background: var(--jaune); color: var(--nuit); font-family: var(--font-titre); font-weight: 700; font-size: 19px; line-height: 1;
+}
+.enjeu h3 { margin: 18px 0 16px; font-size: clamp(22px, 2.4vw, 27px); }
+.enjeu h3::after { content: ""; display: block; width: 48px; height: 4px; border-radius: 2px; background: var(--jaune); margin-top: 14px; }
+.enjeu .prose { font-size: 16.5px; line-height: 1.7; }
+/* Les expositions : vignette à gauche, texte à droite, sans cadre */
+.expos { gap: 54px 68px; margin-top: 52px; }
+.expo { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: start; }
+.expo h3 { margin: 4px 0 10px; font-size: 19px; line-height: 1.3; }
+.expo p { margin: 0; font-size: 15px; line-height: 1.68; }
+.expo:nth-child(3n+2) > .illus.is-empty { background: var(--marine); }
+.expo:nth-child(3n) > .illus.is-empty { background: var(--jaune); }
+/* Illustration sous un titre de colonne (« À garder en tête ») */
+.illus--aside { width: min(100%, 270px); margin-top: 40px; }
+
 /* Grandes cartes d'entrée */
 .feature {
   display: flex; flex-direction: column; gap: 10px; border-radius: var(--r-lg); padding: 34px 34px 30px;
@@ -268,7 +525,15 @@ a:hover > .card-foot .go, a:hover > .go, a.card:hover .go, a.feature:hover .go {
 }
 .feature--yellow { background: var(--jaune-pale); }
 .feature--blue { background: var(--bleu-pale); }
-a.feature:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--ombre); }
+a.feature:hover { text-decoration: none; transform: translateY(-4px); box-shadow: var(--ombre); }
+/* Arc du logo dans l'angle : il pivote au survol. */
+.feature::after {
+  content: ""; position: absolute; right: -72px; top: -72px; width: 150px; height: 150px; border-radius: 50%;
+  border: 14px solid rgba(255, 255, 255, .8); border-top-color: transparent; border-right-color: transparent;
+  transform: rotate(-20deg); transition: transform .7s var(--ease-out);
+}
+a.feature:hover::after { transform: rotate(40deg) scale(1.06); }
+.feature > * { position: relative; z-index: 1; }
 .feature h3 { margin: 0; font-size: 23px; }
 .feature p { margin: 0; max-width: 46ch; }
 .feature .card-foot { color: var(--marine); font-weight: 600; font-size: 14.5px; justify-content: flex-start; padding-top: 18px; }
@@ -280,9 +545,9 @@ a.feature:hover { text-decoration: none; transform: translateY(-2px); box-shadow
   display: inline-flex; align-items: center; gap: 8px; background: var(--blanc);
   border: 1px solid var(--bord-fort); border-radius: 999px; padding: 9px 16px;
   font-size: 14.5px; font-weight: 500; color: var(--marine);
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, transform .2s var(--ease-out);
 }
-a.chip:hover { text-decoration: none; background: var(--marine); border-color: var(--marine); color: #fff; }
+a.chip:hover { text-decoration: none; background: var(--marine); border-color: var(--marine); color: #fff; transform: translateY(-2px); }
 .chip small { font-size: 12.5px; color: var(--gris); font-weight: 500; }
 a.chip:hover small { color: #c4d4e8; }
 
@@ -343,7 +608,7 @@ a.cite:hover { background: var(--marine); color: #fff; text-decoration: none; }
 
 /* ---------- En-têtes de page ---------- */
 .page-head { background: var(--bleu-pale); position: relative; overflow: hidden; }
-.page-head .container { position: relative; z-index: 1; padding-top: 34px; padding-bottom: 48px; }
+.page-head .container { position: relative; z-index: 1; padding-top: 46px; padding-bottom: 48px; }
 .page-head .arcs { right: -110px; top: -150px; width: 440px; height: 440px; opacity: .9; }
 .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13.5px; color: var(--gris); margin: 0 0 22px; padding: 0; list-style: none; }
 .breadcrumb li { display: inline-flex; align-items: center; gap: 8px; }
@@ -351,10 +616,17 @@ a.cite:hover { background: var(--marine); color: #fff; text-decoration: none; }
 .breadcrumb a { color: var(--gris); }
 .breadcrumb a:hover { color: var(--marine); }
 .breadcrumb [aria-current] { color: var(--marine); font-weight: 500; }
-.page-head h1 { margin: 0; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.12; letter-spacing: -.02em; max-width: 20em; }
-.page-head h1::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: var(--jaune); margin-top: 18px; }
-.page-lead { margin: 20px 0 0; font-size: 18px; line-height: 1.6; max-width: 720px; color: var(--texte); }
+.page-head h1 { margin: 0; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.5; letter-spacing: -.015em; max-width: 22em; text-wrap: wrap; }
+/* Bloc marine qui suit le titre ligne à ligne (signature fondation-mnh.fr). */
+.page-head h1 span {
+  background: var(--marine); color: #fff; padding: .2em .5em .08em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.page-lead { margin: 22px 0 0; font-size: 18px; line-height: 1.6; max-width: 720px; color: var(--texte); }
 .page-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+/* Avec photo : la photo ronde occupe la droite, le texte se centre en hauteur. */
+.page-head--photo .container { min-height: 340px; padding-right: 390px; display: flex; flex-direction: column; justify-content: center; }
+.page-head .round-photo { position: absolute; right: 28px; top: 50%; width: 300px; margin-top: -134px; }
 .page-head .search { margin-top: 26px; }
 
 /* ---------- Fiches (profession × thématique) ---------- */
@@ -397,6 +669,13 @@ a.cite:hover { background: var(--marine); color: #fff; text-decoration: none; }
 .fiche-more { display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--turquoise-fonce); }
 .fiche[open] .fiche-more .when-closed, .fiche:not([open]) .fiche-more .when-open { display: none; }
 .fiche-body { padding: 24px 28px 28px; border-top: 1px solid var(--gris-pale); }
+.fiche[open] .fiche-body { animation: rise-sm .45s var(--ease-out) backwards; }
+/* Dépliage en hauteur, là où le navigateur sait animer vers « auto ». */
+@supports (interpolate-size: allow-keywords) {
+  .fiche { interpolate-size: allow-keywords; }
+  .fiche::details-content { block-size: 0; overflow: clip; transition: block-size .4s var(--ease-out), content-visibility .4s allow-discrete; }
+  .fiche[open]::details-content { block-size: auto; }
+}
 .fiche-body .prose { max-width: none; }
 .callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
 .callout, .notice { border-radius: var(--r-sm); padding: 18px 20px; font-size: 14.5px; line-height: 1.6; }
@@ -426,16 +705,6 @@ a.ref-badge:hover { text-decoration: none; border-color: var(--marine); backgrou
 .aside-block .refs { gap: 6px; }
 
 /* ---------- Études ---------- */
-.study-card { flex-direction: row; gap: 18px; align-items: flex-start; }
-.study-num {
-  flex-shrink: 0; width: 46px; height: 46px; border-radius: 12px; background: var(--bleu-pale); color: var(--marine);
-  display: flex; align-items: center; justify-content: center; padding-top: 2px;
-  font-family: var(--font-titre); font-weight: 700; font-size: 18px; line-height: 1;
-  transition: background .18s ease;
-}
-a.study-card:hover .study-num { background: var(--jaune); }
-.study-card > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.study-meta { display: flex; flex-wrap: wrap; gap: 8px; }
 .panel { background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--r); padding: 28px 30px; }
 .panel + .panel { margin-top: 18px; }
 .panel h2 { margin: 0 0 14px; font-size: 19px; }
@@ -475,6 +744,8 @@ a.study-card:hover .study-num { background: var(--jaune); }
 .btn-primary:hover, .searchbox button:hover { background: var(--nuit); border-color: var(--nuit); color: #fff; }
 .btn-accent { background: var(--jaune); color: var(--nuit); border-color: var(--jaune); }
 .btn-accent:hover { background: var(--jaune-fonce); border-color: var(--jaune-fonce); }
+.btn .icon { transition: transform .25s var(--ease-out); }
+.btn:hover .icon { transform: translateX(3px); }
 .btn-ghost { background: var(--blanc); color: var(--marine); border-color: var(--bord-fort); }
 .btn-ghost:hover { border-color: var(--marine); background: var(--bleu-pale); }
 .btn-success { background: var(--vert); color: #fff; }
@@ -666,7 +937,107 @@ a.stat:hover { text-decoration: none; border-color: var(--marine); box-shadow: v
 /* ============================================================
    Responsive
    ============================================================ */
+/* ---------- Direction papier ----------
+   Le site public se lit comme un collage de papiers découpés, en écho aux images des travaux de
+   recherche : fond papier légèrement teinté, grain, ombres courtes de feuilles posées les unes sur
+   les autres, angles nets, photos présentées comme des tirages, arcs en relief, fiches en feuilles.
+   Tout est ici, limité au site public (`#contenu`, en-tête, pied de page) : le back-office n'est pas
+   concerné. `:where()` garde une spécificité nulle pour que les règles adaptatives plus bas priment. */
+:root {
+  --papier: #fbfaf6;
+  /* Ombre d'une feuille posée : contact net, puis portée courte. */
+  --ombre-papier: 0 1px 1px rgba(9, 26, 65, .12), 0 3px 5px -1px rgba(9, 26, 65, .13), 0 12px 18px -12px rgba(9, 26, 65, .26);
+  /* Feuille soulevée (survol). */
+  --ombre-papier-haut: 0 2px 2px rgba(9, 26, 65, .08), 0 9px 12px -3px rgba(9, 26, 65, .16), 0 26px 32px -16px rgba(9, 26, 65, .36);
+  /* Grain : points sombres (visibles sur les papiers clairs) et points clairs (sur les papiers foncés). */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .1 0 0 0 0 .25 .52 0 0 0 -.265'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .52 0 0 0 -.265'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)'/%3E%3Crect width='240' height='240' filter='url(%23b)' opacity='.5'/%3E%3C/svg%3E");
+}
+body:has(> #contenu) { background: var(--papier); }
+body:has(> #contenu)::after {
+  content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background-image: var(--grain); background-size: 240px 240px;
+}
+:where(#contenu) { --r-sm: 4px; --r: 6px; --r-lg: 8px; --ombre: var(--ombre-papier-haut); }
+
+/* Feuilles de couleur empilées sous le hero et les en-têtes de page : deux tranches qui dépassent. */
+:where(#contenu) :is(.hero, .page-head) {
+  z-index: 1;
+  box-shadow:
+    0 3px 4px -2px rgba(9, 26, 65, .4), 0 6px 0 var(--jaune),
+    0 9px 4px -2px rgba(9, 26, 65, .34), 0 12px 0 var(--turquoise),
+    0 16px 12px -6px rgba(9, 26, 65, .3);
+}
+/* Bandes de couleur : des feuilles posées en travers de la page. */
+:where(#contenu) :is(.section--alt, .section--teal, .section--yellow, .section--blue) {
+  position: relative; box-shadow: 0 -1px 0 rgba(9, 26, 65, .05), 0 1px 0 rgba(9, 26, 65, .07), 0 12px 14px -13px rgba(9, 26, 65, .32);
+}
+:where(#contenu) .section--alt { background: #f5f2ea; }
+/* La page est posée sur le pied de page. */
+.site-footer { box-shadow: inset 0 12px 14px -12px rgba(0, 0, 0, .6); }
+
+/* Titres : des étiquettes de papier collées, très légèrement de travers. */
+:where(#contenu) .hero h1 span { box-shadow: var(--ombre-papier); }
+:where(#contenu) .hero h1 span:nth-child(1) { rotate: -1.1deg; }
+:where(#contenu) .hero h1 span:nth-child(2) { rotate: .6deg; }
+:where(#contenu) .page-head h1 span { box-shadow: 0 1px 1px rgba(9, 26, 65, .2), 0 4px 6px -2px rgba(9, 26, 65, .3); }
+
+/* Cartes : un tirage photo bordé de blanc, un papier de couleur par-dessus, une étiquette. */
+:where(#contenu) .pcard-img { border: 6px solid var(--blanc); box-shadow: var(--ombre-papier); rotate: -.7deg; transition: rotate .5s var(--ease-out); }
+:where(#contenu) .pcard:nth-child(even) .pcard-img { rotate: .6deg; }
+:where(#contenu) .pcard:hover .pcard-img { rotate: 0deg; }
+:where(#contenu) .illus { border: 6px solid var(--blanc); box-shadow: var(--ombre-papier); rotate: -1.2deg; }
+:where(#contenu) .illus--sm { border-width: 4px; rotate: -1.6deg; }
+:where(#contenu) :is(.enjeu:nth-child(even), .expo:nth-child(even)) > .illus, :where(#contenu) .illus--tall { rotate: 1.2deg; }
+:where(#contenu) .illus.is-empty::before, :where(#contenu) .illus.is-empty::after { filter: drop-shadow(0 3px 3px rgba(9, 26, 65, .24)); }
+:where(#contenu) .illus-mark { text-shadow: 0 2px 2px rgba(9, 26, 65, .2); }
+:where(#contenu) .enjeu-num { box-shadow: 0 1px 1px rgba(9, 26, 65, .16), 0 3px 4px -1px rgba(9, 26, 65, .2); }
+:where(#contenu) .pcard-box { box-shadow: var(--ombre-papier); }
+:where(#contenu) .pcard:hover .pcard-box { box-shadow: var(--ombre-papier-haut); }
+:where(#contenu) .pcard-label { box-shadow: 0 2px 3px rgba(9, 26, 65, .28); }
+:where(#contenu) .pcard-go, :where(#contenu) .go, :where(#contenu) .chain-num, :where(#contenu) .fiche-toggle { box-shadow: 0 1px 1px rgba(9, 26, 65, .16), 0 3px 4px -1px rgba(9, 26, 65, .2); }
+/* Sans image : les cercles deviennent des anneaux de papier, le numéro un chiffre découpé. */
+:where(#contenu) .pcard-media.is-empty .pcard-img::before, :where(#contenu) .pcard-media.is-empty .pcard-img::after { filter: drop-shadow(0 3px 3px rgba(9, 26, 65, .24)); }
+:where(#contenu) .pcard-mark { text-shadow: 0 2px 2px rgba(9, 26, 65, .2); }
+
+/* Photos rondes : un tirage rond sur un carton blanc, arcs en relief. */
+:where(#contenu) .round-photo-img { box-shadow: 0 0 0 5px var(--blanc), 0 3px 6px 4px rgba(9, 26, 65, .16), 0 16px 22px -8px rgba(9, 26, 65, .3); }
+:where(#contenu) .round-photo-ring { filter: drop-shadow(0 2px 1.5px rgba(9, 26, 65, .32)); }
+/* Arcs décoratifs : des bandes de papier. */
+:where(#contenu) .arcs-a, :where(#contenu) .arcs-b { filter: drop-shadow(0 3px 2px rgba(9, 26, 65, .3)); }
+:where(#contenu) .section--teal::before, :where(#contenu) .section--teal::after { filter: drop-shadow(0 4px 5px rgba(9, 26, 65, .14)); }
+:where(#contenu) .feature { box-shadow: var(--ombre-papier); }
+:where(#contenu) .feature::after { filter: drop-shadow(0 2px 2px rgba(9, 26, 65, .18)); }
+
+/* Fiches de synthèse et résumés : des feuilles de recherche, avec une seconde feuille glissée dessous
+   (elle dépasse en bas à gauche et se décale un peu plus au survol ou à l'ouverture). */
+:where(#contenu) :is(.fiche, .panel:not(.panel--soft)) {
+  position: relative; isolation: isolate; border-color: transparent; box-shadow: var(--ombre-papier);
+}
+:where(#contenu) :is(.fiche, .panel:not(.panel--soft))::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blanc); border-radius: var(--r);
+  box-shadow: var(--ombre-papier); rotate: -.4deg; translate: -3px 5px; transition: rotate .4s var(--ease-out), translate .4s var(--ease-out);
+}
+:where(#contenu) .fiche:hover::before, :where(#contenu) .fiche[open]::before { rotate: -.7deg; translate: -5px 7px; }
+:where(#contenu) :is(.fiche:hover, .fiche[open]) { border-color: transparent; box-shadow: var(--ombre-papier); }
+/* Résumé d'un travail de recherche : la feuille a le coin corné. */
+:where(#contenu) .panel:not(.panel--soft) { border-top-right-radius: 0; }
+:where(#contenu) .panel:not(.panel--soft)::after {
+  content: ""; position: absolute; right: 0; top: 0; width: 34px; height: 34px; pointer-events: none;
+  background: linear-gradient(225deg, var(--papier) 50%, #e3e9f1 50%); box-shadow: -3px 3px 4px -2px rgba(9, 26, 65, .28);
+}
+/* Encadrés « nuance » et « décideur » : des papillons de couleur collés sur la feuille. */
+:where(#contenu) :is(.callout, .notice) { box-shadow: 0 1px 1px rgba(9, 26, 65, .1), 0 4px 6px -3px rgba(9, 26, 65, .2); }
+:where(#contenu) .card { box-shadow: 0 1px 1px rgba(9, 26, 65, .08), 0 3px 5px -2px rgba(9, 26, 65, .12); }
+:where(#contenu) .panel--soft { background: #f5f2ea; box-shadow: 0 1px 1px rgba(9, 26, 65, .08); }
+:where(#contenu) .chip, :where(#contenu) .ref-badge { box-shadow: 0 1px 1px rgba(9, 26, 65, .08), 0 2px 3px -1px rgba(9, 26, 65, .1); }
+
 @media (max-width: 1080px) {
+  .carousel-track { grid-auto-columns: calc((100% - 2 * 26px) / 2.35); }
+  .page-head--photo .container { padding-right: 320px; }
+  .page-head .round-photo { width: 250px; margin-top: -112px; }
+  .site-header { --logo-w: 200px; }
+  .site-nav { padding-left: 14px; }
+  .site-nav a { font-size: 14.5px; padding-left: 10px; padding-right: 10px; }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero .arcs { right: -300px; opacity: .55; }
@@ -674,18 +1045,39 @@ a.stat:hover { text-decoration: none; border-color: var(--marine); box-shadow: v
 }
 
 @media (max-width: 960px) {
+  :root { --header-h: 72px; }
+  .site-header, html[data-scrolled] .site-header { --band-full: 72px; --band-h: 72px; --overhang: 0px; --logo-w: 178px; }
   .nav-toggle { display: inline-flex; }
-  .site-nav {
-    display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0;
-    flex-direction: column; align-items: stretch; gap: 2px; padding: 12px 24px 20px;
-    background: var(--blanc); border-bottom: 1px solid var(--bord); box-shadow: 0 24px 40px -24px rgba(9, 26, 65, .3);
+  .header-zone {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column-reverse; align-items: stretch; gap: 6px; padding: 8px 24px 22px;
+    background: var(--marine); border-top: 1px solid rgba(255, 255, 255, .16);
+    box-shadow: 0 24px 40px -24px rgba(9, 26, 65, .6);
   }
-  .site-nav.is-open { display: flex; }
-  .site-nav a { padding: 12px 14px; font-size: 16px; border-radius: var(--r-sm); }
-  .site-nav a[aria-current="page"] { background: var(--bleu-pale); }
-  .site-nav a[aria-current="page"]::after { display: none; }
-  .nav-search { margin: 10px 0 0; height: 46px; }
-  .nav-search input, .nav-search input:focus { width: 100%; flex: 1; font-size: 16px; }
+  .header-zone.is-open { display: flex; animation: fade .25s ease backwards; }
+  .header-top, html[data-scrolled] .header-top {
+    height: auto; opacity: 1; visibility: visible; flex-direction: column-reverse; align-items: stretch; gap: 16px;
+    animation: rise-sm .45s var(--ease-out) .22s backwards;
+  }
+  .header-sep { display: none; }
+  .header-link { font-size: 15px; }
+  .nav-search { height: 46px; background: var(--blanc); border-color: var(--blanc); color: var(--gris); }
+  .nav-search input, .nav-search input:focus { width: 100%; flex: 1; font-size: 16px; color: var(--marine); }
+  .nav-search input::placeholder { color: var(--gris); }
+  .site-nav {
+    height: auto; flex-direction: column; align-items: stretch; padding: 0;
+  }
+  .site-nav::before { display: none; }
+  .site-nav a { color: #fff; font-weight: 600; font-size: 16.5px; }
+  .site-nav a, html[data-scrolled] .site-nav a { padding: 13px 0; }
+  .header-zone.is-open .site-nav a { animation: rise-sm .45s var(--ease-out) backwards; }
+  .header-zone.is-open .site-nav a:nth-child(2) { animation-delay: .05s; }
+  .header-zone.is-open .site-nav a:nth-child(3) { animation-delay: .1s; }
+  .header-zone.is-open .site-nav a:nth-child(4) { animation-delay: .15s; }
+  /* En colonne, le cœur se place à la suite du libellé. */
+  .site-nav a::after { position: static; display: inline-block; margin: 0 0 0 10px; vertical-align: -2px; }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--turquoise); }
+  .site-nav a.nav-search-link, html[data-scrolled] .site-nav a.nav-search-link { display: none; }
   .chain { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 520px; margin: 0 auto; }
   .chain-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; padding: 0 0 28px; }
   .chain-step::before { left: 21px; right: auto; top: 44px; bottom: 0; width: 2px; height: auto; }
@@ -723,11 +1115,22 @@ a.stat:hover { text-decoration: none; border-color: var(--marine); box-shadow: v
 }
 
 @media (max-width: 640px) {
+  /* Expositions : vignette et titre côte à côte, le texte reprend toute la largeur. */
+  .expo { grid-template-columns: 84px minmax(0, 1fr); gap: 14px 18px; align-items: center; }
+  .expo > div:not(.illus) { display: contents; }
+  .expo h3 { margin: 0; }
+  .expo p { grid-column: 1 / -1; }
   .container { padding: 0 18px; }
   .section { padding: 54px 0; }
   .section--flush { padding-top: 0; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
-  .hero .container { padding-top: 54px; padding-bottom: 48px; }
+  .hero .container { padding-top: 46px; padding-bottom: 48px; }
+  .hero h1 { gap: 6px; margin-bottom: 24px; }
+  .hero-photo::after { background: linear-gradient(180deg, rgba(8, 50, 100, .84), rgba(8, 50, 100, .95)); }
+  .grid--cards { gap: 38px 20px; }
+  .carousel-track { grid-auto-columns: 82%; gap: 18px; }
+  .page-head--photo .container { padding-right: 18px; }
+  .site-header, html[data-scrolled] .site-header { --logo-w: 160px; }
   .hero .arcs { display: none; }
   .hero-stats { margin-top: 40px; gap: 12px 28px; }
   .hero-stats dd { font-size: 28px; }
@@ -743,6 +1146,7 @@ a.stat:hover { text-decoration: none; border-color: var(--marine); box-shadow: v
   .fiche-body { padding: 20px; }
   .panel { padding: 22px 20px; }
   .toc ol { margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+  .header-zone { padding-left: 18px; padding-right: 18px; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .form-grid-2, .form-grid-3 { grid-template-columns: minmax(0, 1fr); }
   .form-card { padding: 22px 18px; }
@@ -752,13 +1156,18 @@ a.stat:hover { text-decoration: none; border-color: var(--marine); box-shadow: v
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 
 @media print {
   .site-header, .site-footer, .toc, .fiche-toggle, .fiche-more, .nav-toggle { display: none !important; }
+  *, *::before, *::after { animation: none !important; }
   .layout-aside { display: block; }
   .fiche { break-inside: avoid; box-shadow: none !important; }
+  body::after, .fiche::before, .panel::before, .panel::after { display: none !important; }
   .page-head { background: none; }
 }
 
@@ -771,7 +1180,101 @@ a.stat:hover { text-decoration: none; border-color: var(--marine); box-shadow: v
 .card .prose p { font-size: 14.5px; }
 @media (max-width: 960px) {
   .duo { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .duo > .round-photo { width: min(100%, 340px); }
+  .duo--illus > .illus { width: min(100%, 280px); }
+  .enjeux { gap: 56px; margin-top: 36px; }
+  .enjeu, .enjeu:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .enjeu:nth-child(even) > .illus { order: 0; }
+  .enjeu > .illus { width: min(100%, 260px); }
+  .expos { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 36px; }
+  .expo { grid-template-columns: 104px minmax(0, 1fr); gap: 20px; }
+  .illus--aside { width: min(100%, 220px); margin-top: 28px; }
+  .duo-features { margin-top: 40px; }
+  .page-head--photo .container { min-height: 0; padding-right: 24px; display: block; }
+  .page-head .round-photo { display: none; }
   .split--main { grid-template-columns: minmax(0, 1fr); }
   .aside-sticky { position: static; max-height: none; overflow: visible; min-width: 0; }
 }
 .results > * { max-width: 860px; }
+
+/* ============================================================
+   Animations
+   Inspirées de fondation-mnh.fr (apparitions au défilement, pictos qui pivotent).
+   `backwards` : une fois jouée, l'animation rend la main aux styles normaux (survols, etc.).
+   ============================================================ */
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+@keyframes rise-sm { from { opacity: 0; transform: translateY(12px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(24px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.5); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes block-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-16px); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes bar { from { width: 0; } }
+@keyframes arc-draw { from { stroke-dashoffset: var(--len); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { to { transform: translate3d(36px, 22px, 0); } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hero-zoom { from { opacity: .3; transform: scale(1.08); } }
+@keyframes ring-in { from { opacity: 0; transform: rotate(-70deg); } }
+
+/* ---------- À l'affichage de la page : hero et en-têtes de page ---------- */
+.hero .kicker { animation: rise-sm .7s var(--ease-out) .05s backwards; }
+.hero .kicker::before { animation: bar .7s var(--ease-out) .35s backwards; }
+.hero h1 span { animation: block-in .85s var(--ease-out) .15s backwards; }
+.hero h1 span:nth-child(2) { animation-delay: .34s; }
+.hero-lead { animation: rise-sm .8s var(--ease-out) .52s backwards; }
+.hero .search { animation: rise-sm .8s var(--ease-out) .64s backwards; }
+.hero-quick { animation: rise-sm .8s var(--ease-out) .76s backwards; }
+.hero-stats { animation: fade .9s ease .8s backwards; }
+.hero-stats > div { animation: rise-sm .7s var(--ease-out) .86s backwards; }
+.hero-stats > div:nth-child(2) { animation-delay: .94s; }
+.hero-stats > div:nth-child(3) { animation-delay: 1.02s; }
+.hero-stats > div:nth-child(4) { animation-delay: 1.1s; }
+.page-head .breadcrumb { animation: fade .6s ease backwards; }
+.page-head h1 { animation: block-in .8s var(--ease-out) .08s backwards; }
+.page-lead { animation: rise-sm .7s var(--ease-out) .26s backwards; }
+.page-meta, .page-head .search { animation: rise-sm .7s var(--ease-out) .38s backwards; }
+.page-head .round-photo { animation: pop .8s var(--ease-out) .15s backwards; }
+.page-head .round-photo-ring { animation: ring-in 1.3s var(--ease-out) .45s backwards; }
+
+/* ---------- Apparitions au défilement ----------
+   Ces blocs restent masqués jusqu'à leur entrée à l'écran : components/ScrollFx.tsx leur donne alors
+   `data-in` (et `--d`, le décalage entre voisins). Les deux listes doivent rester identiques.
+   `html[data-fx]` n'existe que si JavaScript tourne : sans lui, tout est visible. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-fx] :where(#contenu) :where(
+    .section-head, .fiches-intro, .fiche, .empty-state, .results-summary, .results-group > h2,
+    .duo > :first-child, .duo > .round-photo, .split > *, .container > .prose,
+    .grid > *, .chips > *, .stack > *, .chain > *, .carousel-track > *, .fx
+  ):not([data-in]),
+  html[data-fx] .site-footer .foot-grid > :not([data-in]) { opacity: 0; }
+}
+:where(#contenu) :where(
+    .section-head, .fiches-intro, .fiche, .empty-state, .results-summary, .results-group > h2,
+    .duo > :first-child, .duo > .round-photo, .split > *, .container > .prose,
+    .grid > *, .chips > *, .stack > *, .chain > *, .carousel-track > *, .fx
+)[data-in],
+.site-footer .foot-grid > [data-in] { animation: rise .8s var(--ease-out) var(--d, 0ms) backwards; }
+
+/* Variantes */
+#contenu .chips > [data-in] { animation-name: pop; animation-duration: .5s; animation-timing-function: var(--ease-pop); }
+#contenu .duo > :first-child[data-in], #contenu .split > :first-child[data-in] { animation-name: from-left; }
+#contenu .split > :last-child[data-in] { animation-name: from-right; }
+#contenu .duo > .round-photo[data-in] { animation-name: from-right; }
+#contenu .duo > .round-photo[data-in] .round-photo-ring { animation: ring-in 1.3s var(--ease-out) .35s backwards; }
+/* La barre jaune des titres se trace après l'apparition du bloc. */
+#contenu [data-in] .section-title::after { animation: bar .7s var(--ease-out) calc(var(--d, 0ms) + .35s) backwards; }
+/* Chaîne d'effets : chaque étape surgit, puis son trait rejoint la suivante. */
+#contenu .chain-step { --step: calc(var(--d, 0ms) * 2.6); }
+#contenu .chain-step[data-in] { animation: fade .6s ease var(--step) backwards; }
+#contenu .chain-step[data-in] .chain-num { animation: pop .6s var(--ease-pop) var(--step) backwards; }
+#contenu .chain-step[data-in]::before { transform-origin: 0 50%; animation: grow-x .7s var(--ease-out) calc(var(--step) + .25s) backwards; }
+@media (max-width: 960px) {
+  /* En colonne, le trait descend vers l'étape suivante. */
+  #contenu .chain-step[data-in]::before { transform-origin: 50% 0; animation-name: grow-y; }
+}
