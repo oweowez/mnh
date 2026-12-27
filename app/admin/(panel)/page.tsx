@@ -35,7 +35,7 @@ export default async function AdminDashboard() {
           <h2>À traiter</h2>
           {stats.pendingProposals > 0 && (
             <div className="suggestion">
-              <strong>{stats.pendingProposals} proposition{stats.pendingProposals > 1 ? "s" : ""} IA en attente</strong> —{" "}
+              <strong>{stats.pendingProposals} proposition{stats.pendingProposals > 1 ? "s" : ""} IA en attente</strong> :{" "}
               <Link href="/admin/publications">valider</Link>
             </div>
           )}
@@ -59,7 +59,7 @@ export default async function AdminDashboard() {
           )}
           {weak.length > 0 && (
             <div className="suggestion">
-              <strong>{weak.length} contenu{weak.length > 1 ? "s" : ""} faiblement sourcé{weak.length > 1 ? "s" : ""}</strong> (0 ou 1 référence) —{" "}
+              <strong>{weak.length} contenu{weak.length > 1 ? "s" : ""} faiblement sourcé{weak.length > 1 ? "s" : ""}</strong> (0 ou 1 référence) :{" "}
               <Link href="/admin/contenus">voir les contenus</Link>
             </div>
           )}

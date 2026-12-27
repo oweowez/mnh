@@ -22,7 +22,7 @@ export default function SiteHeader() {
       {/* Le bandeau se resserre quand la page défile ; <header> garde sa hauteur pour ne pas décaler le contenu. */}
       <div className="header-band">
         <div className="container inner">
-          <Link href="/" className="brand" aria-label="Fondation MNH — Accueil">
+          <Link href="/" className="brand" aria-label="Fondation MNH, accueil">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/logo/logo-mnh.svg" alt="Fondation MNH" width={195} height={46} />
           </Link>

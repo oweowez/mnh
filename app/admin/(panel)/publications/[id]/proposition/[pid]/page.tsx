@@ -20,7 +20,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ id: s
   return (
     <>
       <AdminHead
-        title={<>{kind.label}{content && <> — {content.profession_name} → {content.display_theme_label || content.theme_name}</>}{!content && proposal.titre && <> — {proposal.titre}</>}</>}
+        title={<>{kind.label}{content && <> : {content.profession_name} → {content.display_theme_label || content.theme_name}</>}{!content && proposal.titre && <> : {proposal.titre}</>}</>}
         back={{ href: `/admin/publications/${pub.id}`, label: pub.title }}
         sub={
           <span className={`badge ${proposal.statut === "en_attente" ? "badge-attente" : proposal.statut === "refuse" ? "badge-refus" : "badge-ok"}`}>

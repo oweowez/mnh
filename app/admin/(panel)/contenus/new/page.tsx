@@ -22,19 +22,19 @@ export default async function NewContent({ searchParams }: { searchParams: Promi
           <div>
             <label>Profession</label>
             <select name="profession_id" defaultValue={preselected?.id ?? ""} required>
-              <option value="" disabled>— Choisir —</option>
+              <option value="" disabled>Choisir</option>
               {professions.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
           </div>
           <div>
             <label>Thématique canonique</label>
             <select name="theme_id" defaultValue="" required>
-              <option value="" disabled>— Choisir —</option>
+              <option value="" disabled>Choisir</option>
               {themes.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
           </div>
         </div>
-        <div><label>Libellé affiché (optionnel — sinon le nom de la thématique)</label><input type="text" name="display_theme_label" placeholder="ex : Sommeil / récupération / accès aux soins" /></div>
+        <div><label>Libellé affiché (optionnel, sinon le nom de la thématique)</label><input type="text" name="display_theme_label" placeholder="ex : Sommeil / récupération / accès aux soins" /></div>
         <div><label>Titre / message principal</label><input type="text" name="titre" required autoFocus /></div>
         <div>
           <label>Statut</label>

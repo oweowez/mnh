@@ -9,11 +9,11 @@ export default function NewPublication() {
       <AdminHead
         title="Ajouter une publication"
         back={{ href: "/admin/publications", label: "Publications & IA" }}
-        sub="Collez un lien, un DOI, importez un PDF ou saisissez le texte. L'analyse IA produira une fiche structurée (brouillon) et des propositions d'intégration — rien n'est publié sans validation."
+        sub="Collez un lien, un DOI, importez un PDF ou saisissez le texte. L'analyse IA produira une fiche structurée (brouillon) et des propositions d'intégration. Rien n'est publié sans validation."
       />
       <form action={createPublication} className="form form-card">
         <div className="form-grid-2">
-          <div><label>Titre (optionnel — complété par l&apos;analyse)</label><input type="text" name="title" autoFocus /></div>
+          <div><label>Titre (optionnel, complété par l&apos;analyse)</label><input type="text" name="title" autoFocus /></div>
           <div>
             <label>Type de source</label>
             <select name="source_type" defaultValue="pdf">

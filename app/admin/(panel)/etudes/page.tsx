@@ -19,7 +19,7 @@ export default async function AdminStudies() {
         <tbody>
           {studies.map((s) => (
             <tr key={s.id}>
-              <td className="cell-muted">{s.ref_num ? `[${s.ref_num}]` : "—"}</td>
+              <td className="cell-muted">{s.ref_num ? `[${s.ref_num}]` : "-"}</td>
               <td>
                 <Link href={`/admin/etudes/${s.id}`}>{s.name}</Link>
                 <div className="cell-muted">{s.full_title.slice(0, 90)}{s.full_title.length > 90 ? "…" : ""}</div>

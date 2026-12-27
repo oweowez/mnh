@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 
 export const metadata: Metadata = {
   title: {
-    default: "Fondation MNH — Santé des professionnels de santé",
-    template: "%s — Fondation MNH",
+    default: "Fondation MNH : santé des professionnels de santé",
+    template: "%s | Fondation MNH",
   },
   description:
     "Base de connaissances sur la santé des professionnels de santé : comprendre ce que la recherche nous apprend aujourd'hui, profession par profession.",

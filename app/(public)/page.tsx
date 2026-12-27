@@ -15,7 +15,7 @@ import { listProfessions, listStudies, listThemes, getPage, publishedCounts, stu
 export const dynamic = "force-dynamic";
 
 const HERO_LEAD =
-  "Comprendre ce que la recherche nous apprend aujourd'hui sur la santé des professionnels de santé — et ce que cela change pour les établissements.";
+  "Comprendre ce que la recherche nous apprend aujourd'hui sur la santé des professionnels de santé, et ce que cela change pour les établissements.";
 
 /** Le premier paragraphe de la page « accueil » reprend le chapô du hero : on ne l'affiche pas deux fois. */
 function withoutHeroLead(body: string): string {

@@ -67,8 +67,8 @@ export default async function PublicationDetail({
             <dt>Généralisation</dt><dd>{analysis.niveau_generalisation}</dd>
             <dt>Portée</dt>
             <dd>{analysis.resultat_transversal ? "Résultat transversal aux professionnels de santé" : "Résultats spécifiques par profession"}</dd>
-            <dt>Professions</dt><dd>{analysis.professions_concernees.join(", ") || "—"}</dd>
-            <dt>Thématiques</dt><dd>{analysis.themes_concernes.join(", ") || "—"}</dd>
+            <dt>Professions</dt><dd>{analysis.professions_concernees.join(", ") || "-"}</dd>
+            <dt>Thématiques</dt><dd>{analysis.themes_concernes.join(", ") || "-"}</dd>
           </dl>
 
           <details className="disclosure">
@@ -90,7 +90,7 @@ export default async function PublicationDetail({
           </details>
 
           <h2>
-            Impact sur le site — {proposals.length} proposition(s)
+            Impact sur le site : {proposals.length} proposition(s)
             {pending > 0 && <span className="badge badge-attente" style={{ marginLeft: 10 }}>{pending} en attente</span>}
           </h2>
           {proposals.length === 0 && (

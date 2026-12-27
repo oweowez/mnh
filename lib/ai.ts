@@ -46,7 +46,8 @@ const SCIENTIFIC_GUARDRAILS = `Règles de prudence scientifique — impératives
 - Si la publication concerne globalement « les professionnels de santé » sans isoler une profession, tu NE DOIS PAS attribuer le résultat à une profession précise. Indique alors resultat_transversal = true et écris « Résultat transversal aux professionnels de santé, pas de résultat spécifique disponible pour cette profession » plutôt que d'inventer une spécificité.
 - Distingue toujours association et causalité ; ne transforme jamais une association en lien causal.
 - Précise systématiquement : étude française ou internationale, données quantitatives ou qualitatives, taille d'échantillon, catégorie professionnelle agrégée, caractère exploratoire.
-- Si une information demandée n'est pas présente dans le document, écris « non précisé » — n'invente rien.`;
+- Si une information demandée n'est pas présente dans le document, écris « non précisé », n'invente rien.
+- N'utilise jamais de tiret long (« — ») dans les textes rédigés : préfère la virgule, les deux-points ou les parenthèses.`;
 
 function getClient(): Anthropic {
   if (!process.env.ANTHROPIC_API_KEY) {

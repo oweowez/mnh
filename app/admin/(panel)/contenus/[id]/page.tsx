@@ -27,7 +27,7 @@ export default async function AdminContentEdit({
       >
         <Link href={`/professions/${content.profession_slug}#contenu-${content.id}`} target="_blank" className="btn btn-ghost">Voir sur le site<Icon name="external" /></Link>
       </AdminHead>
-      {saved && <p className="alert alert-ok" role="status">Modifications enregistrées — version précédente archivée.</p>}
+      {saved && <p className="alert alert-ok" role="status">Modifications enregistrées, version précédente archivée.</p>}
 
       <form action={saveContent} className="form form-card">
         <input type="hidden" name="id" value={content.id} />
@@ -62,7 +62,7 @@ export default async function AdminContentEdit({
             <div><label>Titre / message principal</label><input type="text" name="titre" defaultValue={content.titre} /></div>
             <div><label>Message clé (résumé très court)</label><textarea name="message_cle" defaultValue={content.message_cle} style={{ minHeight: 70 }} /></div>
             <div><label>Développement court (fiche A4)</label><textarea name="dev_court" defaultValue={content.dev_court} /></div>
-            <div><label>Corps de texte — site web</label><textarea name="corps_web" defaultValue={content.corps_web} style={{ minHeight: 240 }} /></div>
+            <div><label>Corps de texte (site web)</label><textarea name="corps_web" defaultValue={content.corps_web} style={{ minHeight: 240 }} /></div>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export default async function AdminContentEdit({
                   <td className="cell-muted">{formatDateTime(v.created_at)}</td>
                   <td>{v.reason}</td>
                   <td>{v.changed_by}</td>
-                  <td>{v.publication_id ? <Link href={`/admin/publications/${v.publication_id}`}>#{v.publication_id}</Link> : "—"}</td>
+                  <td>{v.publication_id ? <Link href={`/admin/publications/${v.publication_id}`}>#{v.publication_id}</Link> : "-"}</td>
                 </tr>
               ))}
             </tbody>

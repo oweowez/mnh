@@ -26,8 +26,8 @@ export default async function AdminPublications() {
       </AdminHead>
       {publications.length === 0 && (
         <div className="empty">
-          Aucune publication importée. Commencez par <Link href="/admin/publications/new">ajouter une publication</Link> —
-          lien, DOI, PDF ou texte — puis lancez l&apos;analyse IA.
+          Aucune publication importée. Commencez par <Link href="/admin/publications/new">ajouter une publication</Link>
+          (lien, DOI, PDF ou texte), puis lancez l&apos;analyse IA.
         </div>
       )}
       {publications.length > 0 && (
@@ -43,7 +43,7 @@ export default async function AdminPublications() {
                   <td><Link href={`/admin/publications/${p.id}`}>{p.title}</Link></td>
                   <td className="cell-muted">{p.source_type}{p.file_path ? " · PDF" : ""}</td>
                   <td><span className={`badge ${st.cls}`}>{st.label}</span></td>
-                  <td>{props.length > 0 ? <>{props.length}{pending > 0 && <span className="badge badge-attente" style={{ marginLeft: 8 }}>{pending} en attente</span>}</> : "—"}</td>
+                  <td>{props.length > 0 ? <>{props.length}{pending > 0 && <span className="badge badge-attente" style={{ marginLeft: 8 }}>{pending} en attente</span>}</> : "-"}</td>
                   <td className="cell-muted">{formatDateTime(p.created_at)}</td>
                 </tr>
               );

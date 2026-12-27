@@ -19,7 +19,7 @@ export function renderInline(text: string, refs: RefIndex = {}): React.ReactNode
         const study = refs[n];
         out.push(
           study ? (
-            <Link key={key++} href={`/recherches/${study.slug}`} className="cite" title={`${study.name} — ${study.full_title}`}>
+            <Link key={key++} href={`/recherches/${study.slug}`} className="cite" title={`${study.name} : ${study.full_title}`}>
               <span className="sr-only">Référence </span>{n}
             </Link>
           ) : (

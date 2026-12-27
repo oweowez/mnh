@@ -213,7 +213,7 @@ Une image par travail référencé, dans un style différent du reste du site : 
 
 Pour une série homogène, générez les 14 à la suite avec le même outil ; si une image sort en dessin à plat sans relief, ajoutez « real paper craft, visible paper edges and shadows » au début du prompt.
 
-### SOIGNANCES — cohorte des soignants
+### SOIGNANCES : cohorte des soignants
 
 Fichier : `soignances.jpg`
 
@@ -221,7 +221,7 @@ Fichier : `soignances.jpg`
 A cohort: many small identical paper figures with round heads and no faces, arranged in neat rows like a crowd, a few of them in yellow among the navy and turquoise ones, and a thin paper line running above them like a timeline. Vertical 4:5 composition. The main motif is compact and centred horizontally, sitting slightly above the middle of the frame, with generous margins around it (the image is also cropped into a circle). The bottom third contains only background paper layers (a text panel will cover it). Keep the top-left corner empty. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
 ```
 
-### SANSAS — étude qualitative
+### SANSAS : étude qualitative
 
 Fichier : `sansas.jpg`
 
@@ -229,7 +229,7 @@ Fichier : `sansas.jpg`
 Two large overlapping paper speech bubbles, one navy and one turquoise, facing each other; inside one of them a small yellow paper heart. Vertical 4:5 composition. The main motif is compact and centred horizontally, sitting slightly above the middle of the frame, with generous margins around it (the image is also cropped into a circle). The bottom third contains only background paper layers (a text panel will cover it). Keep the top-left corner empty. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
 ```
 
-### SOPS — santé bucco-dentaire
+### SOPS : santé bucco-dentaire
 
 Fichier : `sops.jpg`
 
@@ -237,7 +237,7 @@ Fichier : `sops.jpg`
 A large white paper tooth with a turquoise toothbrush leaning against it, and a navy paper stethoscope looped around the tooth. Vertical 4:5 composition. The main motif is compact and centred horizontally, sitting slightly above the middle of the frame, with generous margins around it (the image is also cropped into a circle). The bottom third contains only background paper layers (a text panel will cover it). Keep the top-left corner empty. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
 ```
 
-### TRAILSS — trajectoires des infirmières
+### TRAILSS : trajectoires des infirmières
 
 Fichier : `trailss.jpg`
 
@@ -253,7 +253,7 @@ Fichier : `tms-evrest.jpg`
 A stylised spine made of stacked rounded paper vertebrae with a shoulder joint, in white and navy, with three small yellow paper circles marking the points of strain. Vertical 4:5 composition. The main motif is compact and centred horizontally, sitting slightly above the middle of the frame, with generous margins around it (the image is also cropped into a circle). The bottom third contains only background paper layers (a text panel will cover it). Keep the top-left corner empty. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
 ```
 
-### WOCAPREG — grossesse et travail
+### WOCAPREG : grossesse et travail
 
 Fichier : `wocapreg.jpg`
 
@@ -261,7 +261,7 @@ Fichier : `wocapreg.jpg`
 The faceless side silhouette of a pregnant woman cut out of navy paper, a turquoise stethoscope around her neck, and a simple paper clock without numbers behind her. Vertical 4:5 composition. The main motif is compact and centred horizontally, sitting slightly above the middle of the frame, with generous margins around it (the image is also cropped into a circle). The bottom third contains only background paper layers (a text panel will cover it). Keep the top-left corner empty. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
 ```
 
-### CAPESSA — cancers et dépistage
+### CAPESSA : cancers et dépistage
 
 Fichier : `capessa.jpg`
 
@@ -285,7 +285,7 @@ Fichier : `vieillissement.jpg`
 A sturdy paper tree with layered foliage in turquoise and navy and a few yellow leaves, next to a cut log showing its growth rings. Vertical 4:5 composition. The main motif is compact and centred horizontally, sitting slightly above the middle of the frame, with generous margins around it (the image is also cropped into a circle). The bottom third contains only background paper layers (a text panel will cover it). Keep the top-left corner empty. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
 ```
 
-### VALORIS — coût de la mauvaise santé
+### VALORIS : coût de la mauvaise santé
 
 Fichier : `valoris.jpg`
 
@@ -325,7 +325,7 @@ Fichier : `addictions-ps.jpg`
 A tangled knot of navy paper ribbon that gradually unravels into one smooth yellow line, which ends in an open paper hand. Gentle, hopeful and respectful; no substances shown. Vertical 4:5 composition. The main motif is compact and centred horizontally, sitting slightly above the middle of the frame, with generous margins around it (the image is also cropped into a circle). The bottom third contains only background paper layers (a text panel will cover it). Keep the top-left corner empty. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
 ```
 
-## Page « Comprendre les enjeux » — illustrations en papier découpé
+## Page « Comprendre les enjeux » : illustrations en papier découpé
 
 Dossier : `public/images/pages/`
 
@@ -335,7 +335,7 @@ Les six fichiers `exposition-1` à `exposition-6` suivent l'ordre des blocs de l
 
 ### Introduction
 
-Fichier : `comprendre-intro.jpg` — en attendant : `recherches/soignances.jpg`
+Fichier : `comprendre-intro.jpg`, en attendant : `recherches/soignances.jpg`
 
 ```text
 A faceless paper caregiver figure standing at the centre, with five small paper symbols orbiting around it on a thin circular line: a clock, a crescent moon, a weight, a speech bubble and a small lightning bolt. Vertical 4:5 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -343,7 +343,7 @@ A faceless paper caregiver figure standing at the centre, with five small paper 
 
 ### Un enjeu humain
 
-Fichier : `enjeu-humain.jpg` — en attendant : `recherches/sante-femmes.jpg`
+Fichier : `enjeu-humain.jpg`, en attendant : `recherches/sante-femmes.jpg`
 
 ```text
 Two open paper hands holding a large paper heart crossed by a pulse line, a small paper plaster stuck on the heart. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -351,7 +351,7 @@ Two open paper hands holding a large paper heart crossed by a pulse line, a smal
 
 ### Un enjeu organisationnel
 
-Fichier : `enjeu-organisationnel.jpg` — en attendant : `recherches/valoris.jpg`
+Fichier : `enjeu-organisationnel.jpg`, en attendant : `recherches/valoris.jpg`
 
 ```text
 A paper staffing board made of a grid of small coloured paper squares, several squares missing and leaving empty holes, with a paper clock overlapping one corner of the board. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -359,7 +359,7 @@ A paper staffing board made of a grid of small coloured paper squares, several s
 
 ### Un enjeu pour le système de soins
 
-Fichier : `enjeu-systeme.jpg` — en attendant : `recherches/vieillissement.jpg`
+Fichier : `enjeu-systeme.jpg`, en attendant : `recherches/vieillissement.jpg`
 
 ```text
 Three interlocking paper gears of different sizes, the largest one carrying the paper silhouette of a hospital building, the smallest one carrying a small heart. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -367,7 +367,7 @@ Three interlocking paper gears of different sizes, the largest one carrying the 
 
 ### Des contraintes physiques importantes
 
-Fichier : `exposition-1.jpg` — en attendant : `recherches/tms-evrest.jpg`
+Fichier : `exposition-1.jpg`, en attendant : `recherches/tms-evrest.jpg`
 
 ```text
 A faceless paper figure bending forward to lift a heavy paper box, with a curved yellow paper arrow following the line of its back. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -375,7 +375,7 @@ A faceless paper figure bending forward to lift a heavy paper box, with a curved
 
 ### L'organisation du travail comme déterminant de santé
 
-Fichier : `exposition-2.jpg` — en attendant : `recherches/trailss.jpg`
+Fichier : `exposition-2.jpg`, en attendant : `recherches/trailss.jpg`
 
 ```text
 A large paper clock without numbers whose face is half a yellow sun and half a navy crescent moon, with a strip of seven small paper squares below it. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -383,7 +383,7 @@ A large paper clock without numbers whose face is half a yellow sun and half a n
 
 ### Des risques psychosociaux étroitement liés au travail
 
-Fichier : `exposition-3.jpg` — en attendant : `recherches/sansas.jpg`
+Fichier : `exposition-3.jpg`, en attendant : `recherches/sansas.jpg`
 
 ```text
 A faceless paper head in profile; inside the head, a small paper storm cloud with a lightning bolt, and a small yellow sun peeking from behind the cloud. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -391,7 +391,7 @@ A faceless paper head in profile; inside the head, a small paper storm cloud wit
 
 ### Les conduites addictives
 
-Fichier : `exposition-4.jpg` — en attendant : `recherches/addictions-ps.jpg`
+Fichier : `exposition-4.jpg`, en attendant : `recherches/addictions-ps.jpg`
 
 ```text
 A paper medicine cabinet with one door slightly ajar and a small key hanging from its lock. Subdued and respectful; no pills, no substances shown. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -399,7 +399,7 @@ A paper medicine cabinet with one door slightly ajar and a small key hanging fro
 
 ### Prendre soin de soi peut devenir plus difficile
 
-Fichier : `exposition-5.jpg` — en attendant : `recherches/sops.jpg`
+Fichier : `exposition-5.jpg`, en attendant : `recherches/sops.jpg`
 
 ```text
 A paper stethoscope whose tube curls round so that it listens to its own small paper heart, next to an empty paper chair. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -407,7 +407,7 @@ A paper stethoscope whose tube curls round so that it listens to its own small p
 
 ### Des effets qui s'inscrivent dans le parcours de vie
 
-Fichier : `exposition-6.jpg` — en attendant : `recherches/wocapreg.jpg`
+Fichier : `exposition-6.jpg`, en attendant : `recherches/wocapreg.jpg`
 
 ```text
 A curved paper path seen from above with four small paper symbols placed along it: a seedling, a cradle, a ribbon and a mature tree. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -415,7 +415,7 @@ A curved paper path seen from above with four small paper symbols placed along i
 
 ### Des résultats à interpréter avec prudence
 
-Fichier : `prudence.jpg` — en attendant : `recherches/capessa.jpg`
+Fichier : `prudence.jpg`, en attendant : `recherches/capessa.jpg`
 
 ```text
 A paper bar chart with three bars of different heights, each topped with a thin paper bracket showing its margin of uncertainty, and a small paper pencil lying beside it. Square 1:1 composition. The main motif is compact and centred, with generous margins all around; nothing important near the edges. Handcrafted paper-cut illustration made of layered cut paper, soft natural shadows between the layers giving a slight relief, matte lightly textured paper, photographed straight-on under soft even studio light. Limited palette: deep navy blue, soft turquoise, warm yellow, pale blue and off-white, nothing else. Simple rounded shapes, symbolic and minimal, clean and airy, warm and artisanal feel. The background is plain coloured paper with two or three large overlapping paper arcs. No photograph of people, no realistic faces, no text, no letters, no numbers, no logos, no watermark.
@@ -425,7 +425,7 @@ A paper bar chart with three bars of different heights, each topped with a thin 
 
 Dossier : `public/images/pages/`
 
-### Accueil — grande photo du haut de page
+### Accueil : grande photo du haut de page
 
 Fichier : `accueil.jpg`
 
@@ -433,7 +433,7 @@ Fichier : `accueil.jpg`
 Four hospital professionals of different roles and ages (a nurse, a healthcare assistant, a doctor, a service agent) walk together and talk in a bright hospital corridor, relaxed and complicit. Wide 16:9 composition. All people are in the right half of the frame. The left half is calm, darker and almost empty (plain wall, corridor depth, soft shadow) because a title will be printed over it. Documentary editorial photograph, full-frame camera, 50mm lens, f/2.8, natural window light, soft shadows, true-to-life skin tones, candid unposed moment, contemporary French public hospital, realistic uniforms (white or pale tunic and trousers, no American-style scrubs caps), muted colour palette with deep navy blue, soft turquoise and one small warm yellow accent, shallow depth of field, photorealistic, high detail. No text, no letters, no logos, no watermark, no brand names, no blood, patients never recognisable.
 ```
 
-### Accueil — bloc « La démarche » (photo ronde)
+### Accueil : bloc « La démarche » (photo ronde)
 
 Fichier : `demarche.jpg`
 

@@ -6,7 +6,7 @@ import AdminNav from "@/components/AdminNav";
 import Icon from "@/components/Icon";
 import { logout } from "../actions";
 
-export const metadata = { title: { default: "Administration", template: "%s — Administration MNH" } };
+export const metadata = { title: { default: "Administration", template: "%s | Administration MNH" } };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await getSessionUser();
@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="admin-shell">
       <aside className="admin-side">
-        <Link href="/admin" className="brand" aria-label="Administration — tableau de bord">
+        <Link href="/admin" className="brand" aria-label="Administration, tableau de bord">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/logo/logo-mnh.svg" alt="Fondation MNH" width={161} height={38} />
           <small>Administration</small>

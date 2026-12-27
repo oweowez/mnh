@@ -1,7 +1,7 @@
-# Plateforme Fondation MNH — Santé des professionnels de santé
+# Plateforme Fondation MNH : santé des professionnels de santé
 
 Base de connaissances **administrable et évolutive** sur la santé des professionnels de santé
-(V1 conforme au brief développeur — pas un rapport en ligne, mais un graphe relationnel
+(V1 conforme au brief développeur : pas un rapport en ligne, mais un graphe relationnel
 professions ↔ thématiques ↔ contenus ↔ études ↔ publications).
 
 ## Démarrage
@@ -16,7 +16,7 @@ Les données éditoriales vivent dans **Supabase Postgres** (tables verrouillée
 accès serveur uniquement via la clé `service_role`). Pour initialiser un projet Supabase neuf :
 
 1. exécuter `supabase/schema.sql` (SQL Editor ou psql) ;
-2. lancer `node scripts/migrate-to-supabase.mjs` — source : `data/mnh.db` si présent,
+2. lancer `node scripts/migrate-to-supabase.mjs`. Source : `data/mnh.db` si présent,
    sinon `data/seed.json` (généré par `scripts/build-seed.py` depuis l'Excel
    « Base éditoriale 8 groupes » : 8 professions, 10 thématiques canoniques,
    56 contenus, 14 études, pages transversales).
@@ -73,7 +73,7 @@ Tout est désactivé avec le réglage système « réduire les animations », et
 
 ## Comptes & rôles
 
-- **Inscription** : `/admin/inscription` — le compte est créé en statut « en attente ».
+- **Inscription** : `/admin/inscription` : le compte est créé en statut « en attente ».
 - **Validation** : un **super-admin** valide (accès au dashboard) ou refuse chaque demande
   depuis `/admin/utilisateurs`. Il peut aussi promouvoir un administrateur en super-admin.
 - **Premier super-admin** (bootstrap, directement en base) :
@@ -103,7 +103,7 @@ Garde-fous scientifiques (brief §18) codés dans les prompts (`lib/ai.ts`) :
 résultat transversal jamais attribué à une profession, association ≠ causalité,
 « non précisé » plutôt qu'inventer.
 
-## Modèle de données (Supabase Postgres — `supabase/schema.sql`, accès via `lib/repo.ts`)
+## Modèle de données (Supabase Postgres, `supabase/schema.sql`, accès via `lib/repo.ts`)
 
 `professions`, `themes` (taxonomie canonique + libellé d'affichage par fiche),
 `contents` (profession × thématique), `studies`, `content_refs`, `study_professions`,

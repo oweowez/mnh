@@ -80,7 +80,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
                       ? <span className="badge badge-ok">Super-admin</span>
                       : <span className="badge badge-info">Administrateur</span>}
                   </td>
-                  <td className="cell-muted">{u.validated_by ?? "—"}</td>
+                  <td className="cell-muted">{u.validated_by ?? "-"}</td>
                   <td><div className="cell-actions">
                     {!isMe && u.role === "admin" && <UserBtn action={promoteUser} userId={u.id} label="Passer super-admin" cls="btn-primary" />}
                     {!isMe && u.role === "superadmin" && <UserBtn action={demoteUser} userId={u.id} label="Rétrograder" cls="btn-light" />}
@@ -102,7 +102,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
                 <tr key={u.id}>
                   <td>{u.name}</td>
                   <td>{u.email}</td>
-                  <td className="cell-muted">{u.validated_by ?? "—"}</td>
+                  <td className="cell-muted">{u.validated_by ?? "-"}</td>
                   <td><UserBtn action={deleteUser} userId={u.id} label="Supprimer" cls="btn-light" /></td>
                 </tr>
               ))}

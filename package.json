@@ -2,7 +2,7 @@
   "name": "mnh",
   "version": "1.0.0",
   "private": true,
-  "description": "Plateforme Fondation MNH — base de connaissances sur la santé des professionnels de santé",
+  "description": "Plateforme Fondation MNH : base de connaissances sur la santé des professionnels de santé",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/oweowez/mnh.git"
